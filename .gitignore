@@ -1,0 +1,78 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Pytest cache
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+
+# Logs
+*.log
+logs/
+
+# Editor & OS files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.DS_Store
+Thumbs.db
+
+# Secrets / env
+.env
+*.env
+.env.*
+
+# Docker
+docker-compose.override.yml
+docker-compose.local.yml
+docker/.env
+
+# Data and runtime storage
+data/
+Source/**/data/
+*/data/
+
+# Streamlit / UI
+UI/*.db
+UI/uploads.json
+
+# Node/npm (if added later)
+node_modules/
+
+# Misc
+*.bak
+*.swp
+
+# Ignore Python compiled wheel files
+*.whl
+
+# Ignore temporary files created by editors
+*~
+

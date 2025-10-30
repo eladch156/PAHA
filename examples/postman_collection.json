@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "CSVProcessor - Example",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create bucket (MockS3)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/bucket/my-bucket",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "5000",
+          "path": ["bucket","my-bucket"]
+        }
+      }
+    },
+    {
+      "name": "Upload CSV to CSVProcessor",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "path/to/my.csv"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5001/upload",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "5001",
+          "path": ["upload"]
+        }
+      }
+    },
+    {
+      "name": "Trigger poll",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5001/trigger-pull",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "5001",
+          "path": ["trigger-pull"]
+        }
+      }
+    },
+    {
+      "name": "Get metadata by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5001/metadata/{{file_id}}",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "5001",
+          "path": ["metadata","{{file_id}}"]
+        }
+      }
+    }
+  ]
+}

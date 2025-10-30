@@ -1,0 +1,11 @@
+Flask>=2.2
+celery[redis]>=5.2
+redis>=4.5
+requests>=2.28
+pydantic>=2.0
+pydantic-settings>=1.0
+gunicorn>=20.1
+# Optional: streamlit (for the demo UI) and pytest for running tests locally
+# streamlit>=1.20
+# pytest>=7.0
+# pytest-print>=1.5

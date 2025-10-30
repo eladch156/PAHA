@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  mock_s3:
+    build:
+      context: .
+      dockerfile: Source/MockS3/Dockerfile
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MOCK_ACCESS_KEY=SomethingRandom
+      - PORT=5000
+      - DEV=1
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mockstorage:/app/data
+      - ./Source/MockS3:/app/Source/MockS3
+      - ./Configurations:/app/Configurations
+    depends_on:
+      - redis
+
+  csvprocessor:
+    build:
+      context: .
+      dockerfile: Source/CSVProcessor/Dockerfile
+    environment:
+      - BUCKET_URL=http://mock_s3:5000
+      - MOCK_ACCESS_KEY=SomethingRandom
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - PORT=5001
+      - PYTHONUNBUFFERED=1
+      - DEV=1
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./Source:/app/Source
+      - ./Configurations:/app/Configurations
+      - ./csvprocessor_data:/app/data
+    depends_on:
+      - mock_s3
+      - redis
+
+  worker:
+    build:
+      context: .
+      dockerfile: Source/CSVProcessor/Dockerfile
+    command: ["celery", "-A", "Source.CSVProcessor.main:celery", "worker", "--loglevel=info"]
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - BUCKET_URL=http://mock_s3:5000
+      - MOCK_ACCESS_KEY=SomethingRandom
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./Source:/app/Source
+      - ./Configurations:/app/Configurations
+      - ./csvprocessor_data:/app/data
+    depends_on:
+      - csvprocessor
+      - redis
+
+networks:
+  default:
+    name: mock_s3_csvprocessor_network
